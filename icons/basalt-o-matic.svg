@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- fond : dégradé KDE plasma -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3daee9"/>
+      <stop offset="0.55" stop-color="#2779bd"/>
+      <stop offset="1" stop-color="#1b5fa8"/>
+    </linearGradient>
+    <!-- halo derrière la sphère -->
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#7fd4ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- sphère IA : dégradé vert-menthe -->
+    <radialGradient id="orb" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#7bf1a8"/>
+      <stop offset="0.5" stop-color="#2ecc71"/>
+      <stop offset="1" stop-color="#148f4d"/>
+    </radialGradient>
+    <!-- engrenage : métal clair -->
+    <linearGradient id="gear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f7fa"/>
+      <stop offset="1" stop-color="#c3cdd6"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0a2a4a" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- plaque arrondie -->
+  <rect x="12" y="12" width="232" height="232" rx="52" fill="url(#bg)"/>
+  <rect x="12" y="12" width="232" height="232" rx="52" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- halo -->
+  <circle cx="128" cy="108" r="92" fill="url(#halo)"/>
+
+  <!-- engrenage « -O-Matic » derrière la sphère -->
+  <g filter="url(#soft)">
+    <g transform="translate(128,112)">
+      <g fill="url(#gear)" stroke="#8fa3b5" stroke-width="2">
+        <!-- dents -->
+        <g>
+          <rect x="-13" y="-86" width="26" height="26" rx="6"/>
+          <rect x="-13" y="60" width="26" height="26" rx="6"/>
+          <rect x="-86" y="-13" width="26" height="26" rx="6"/>
+          <rect x="60" y="-13" width="26" height="26" rx="6"/>
+          <rect x="45.8" y="-70.3" width="26" height="26" rx="6" transform="rotate(45)"/>
+          <rect x="-71.3" y="44.3" width="26" height="26" rx="6" transform="rotate(45)"/>
+          <rect x="44.3" y="45.8" width="26" height="26" rx="6" transform="rotate(-45 57.3 58.8)"/>
+          <rect x="-70.3" y="-71.8" width="26" height="26" rx="6" transform="rotate(-45 -57.3 -58.8)"/>
+        </g>
+        <circle cx="0" cy="0" r="62"/>
+      </g>
+      <circle cx="0" cy="0" r="34" fill="#1b5fa8"/>
+    </g>
+  </g>
+
+  <!-- sphère IA au centre de l'engrenage -->
+  <g filter="url(#soft)">
+    <circle cx="128" cy="112" r="46" fill="url(#orb)"/>
+    <!--(reflet)-->
+    <ellipse cx="112" cy="94" rx="18" ry="12" fill="#ffffff" opacity="0.35"/>
+  </g>
+
+  <!-- circuit : neurones sur la sphère -->
+  <g stroke="#0b3d24" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.85">
+    <path d="M104 112 L128 96 L152 112"/>
+    <path d="M112 132 L128 120 L144 132"/>
+    <line x1="128" y1="96" x2="128" y2="120"/>
+  </g>
+  <g fill="#0b3d24">
+    <circle cx="104" cy="112" r="5.5"/>
+    <circle cx="152" cy="112" r="5.5"/>
+    <circle cx="112" cy="132" r="5.5"/>
+    <circle cx="144" cy="132" r="5.5"/>
+    <circle cx="128" cy="96" r="5"/>
+    <circle cx="128" cy="120" r="5"/>
+  </g>
+
+  <!-- étincelles « o-matic » -->
+  <g fill="#ffe27a">
+    <circle cx="52" cy="58" r="5"/>
+    <circle cx="204" cy="66" r="4"/>
+    <circle cx="196" cy="188" r="5"/>
+    <circle cx="60" cy="180" r="4"/>
+  </g>
+
+  <!-- bandeau nom court (lisible en petite taille) -->
+  <g>
+    <rect x="32" y="196" width="192" height="38" rx="19" fill="#0e3a63" stroke="#7fd4ff" stroke-opacity="0.6" stroke-width="2"/>
+    <text x="128" y="215" text-anchor="middle" dominant-baseline="central"
+          font-family="Cantarell, 'Noto Sans', sans-serif"
+          font-size="17" font-weight="bold" fill="#eaf6ff" letter-spacing="0.5">
+      Plasm<tspan fill="#7bf1a8">AI</tspan>-O-Matic
+    </text>
+  </g>
+</svg>

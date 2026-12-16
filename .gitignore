@@ -1,0 +1,9 @@
+# Build artefacts (PyInstaller / AppImage)
+.build-venv/
+build/
+dist/
+build-tools/
+
+# Python
+__pycache__/
+*.py[cod]

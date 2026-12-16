@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Basalt-O-Matic
+Name[fr]=Basalt-O-Matic
+GenericName=Gestionnaire de services IA
+Comment=Lance, arrête et monitorise Basalt
+Exec=/usr/bin/python3 @PROJECT_DIR@/main.py
+Icon=@PROJECT_DIR@/icons/basalt-o-matic.svg
+Terminal=false
+Categories=Utility;KDE;Qt;
+StartupNotify=true

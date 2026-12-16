@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Variante tray : symbole seul, lisible en 22 px.
+     Engrenage + sphère AI, sans plaque ni bandeau de texte. -->
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f7fa"/>
+      <stop offset="1" stop-color="#b9c6d2"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#7bf1a8"/>
+      <stop offset="0.5" stop-color="#2ecc71"/>
+      <stop offset="1" stop-color="#148f4d"/>
+    </radialGradient>
+  </defs>
+
+  <!-- engrenage -->
+  <g transform="translate(32,32)">
+    <g fill="url(#gear)" stroke="#5a7184" stroke-width="1.2">
+      <rect x="-4.5" y="-27" width="9" height="9" rx="2.5"/>
+      <rect x="-4.5" y="18" width="9" height="9" rx="2.5"/>
+      <rect x="-27" y="-4.5" width="9" height="9" rx="2.5"/>
+      <rect x="18" y="-4.5" width="9" height="9" rx="2.5"/>
+      <rect x="13.8" y="-23.8" width="9" height="9" rx="2.5" transform="rotate(45)"/>
+      <rect x="-22.8" y="14.8" width="9" height="9" rx="2.5" transform="rotate(45)"/>
+      <rect x="13.8" y="14.8" width="9" height="9" rx="2.5" transform="rotate(-45)"/>
+      <rect x="-22.8" y="-23.8" width="9" height="9" rx="2.5" transform="rotate(-45)"/>
+      <circle cx="0" cy="0" r="19"/>
+    </g>
+    <circle cx="0" cy="0" r="11.5" fill="#123c5e"/>
+  </g>
+
+  <!-- sphère AI -->
+  <circle cx="32" cy="32" r="10" fill="url(#orb)"/>
+  <ellipse cx="28.5" cy="28.5" rx="3.6" ry="2.4" fill="#ffffff" opacity="0.35"/>
+
+  <!-- circuit minimal (visible seulement en grande taille) -->
+  <g stroke="#0b3d24" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M27 33 L32 29.5 L37 33"/>
+  </g>
+  <g fill="#0b3d24">
+    <circle cx="27" cy="33" r="1.6"/>
+    <circle cx="37" cy="33" r="1.6"/>
+    <circle cx="32" cy="29.5" r="1.4"/>
+  </g>
+</svg>
