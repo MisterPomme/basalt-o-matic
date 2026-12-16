@@ -6,6 +6,32 @@ It starts, stops and monitors the basalt service, edits its config, searches
 and downloads basalt models from Hugging Face, and updates basalt from GitHub
 releases.
 
+## Screenshots
+
+Controller:
+
+![Controller](docs/captures/en/controller.png)
+
+Basalt config:
+
+![Basalt config](docs/captures/en/config.png)
+
+HF models:
+
+![HF models](docs/captures/en/models.png)
+
+Monitor:
+
+![Monitor](docs/captures/en/monitor.png)
+
+Settings:
+
+![Settings](docs/captures/en/settings.png)
+
+Install wizard:
+
+![Install wizard](docs/captures/en/wizard.png)
+
 ## Features
 
 - First-install wizard: installs the latest basalt release or points to an
