@@ -1966,6 +1966,11 @@ class SettingsTab(QWidget):
         lay.addWidget(self.status)
         lay.addStretch(1)
 
+        # version number, centered at the bottom of the tab
+        ver = QLabel(f"Basalt-O-Matic {APP_VERSION}")
+        ver.setAlignment(Qt.AlignCenter)
+        lay.addWidget(ver)
+
         btn_save.clicked.connect(self.apply)
         btn_restart.clicked.connect(self._ask_restart)
         btn_reset.clicked.connect(self._reset_app)
