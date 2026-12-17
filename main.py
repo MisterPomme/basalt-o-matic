@@ -63,7 +63,7 @@ def _choose_dir(parent, caption: str, start: str) -> str:
 
 
 APP_NAME = "Basalt-O-Matic"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 
 COLOR_GREEN = "#2ecc71"
 COLOR_RED = "#e74c3c"
