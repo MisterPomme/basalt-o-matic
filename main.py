@@ -63,7 +63,7 @@ def _choose_dir(parent, caption: str, start: str) -> str:
 
 
 APP_NAME = "Basalt-O-Matic"
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 
 COLOR_GREEN = "#2ecc71"
 COLOR_RED = "#e74c3c"
@@ -2855,8 +2855,13 @@ class MainWindow(QMainWindow):
             pass
 
     def _tray_activated(self, reason):
-        if reason == QSystemTrayIcon.Trigger:  # left click : shows the window
-            self._show_window()
+        if reason == QSystemTrayIcon.Trigger:  # left click : toggle
+            # window visible and not minimized -> minimize to tray ;
+            # otherwise show it in the foreground
+            if self.isVisible():
+                self.hide()   # hides from the taskbar, tray icon remains
+            else:
+                self._show_window()
 
     def _tray_update(self):
         if not hasattr(self, "tray"):
