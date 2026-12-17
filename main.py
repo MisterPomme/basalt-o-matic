@@ -2231,7 +2231,32 @@ class BasaltInstallWizard(QWizard):
             v0.addLayout(row)
         self.setPage(0, p0)
 
-        # --- page 1 : install folder (download only)
+        # --- page 1 : hardware / software prerequisites
+        p1 = QWizardPage()
+        v1 = QVBoxLayout(p1)
+        v1.addWidget(QLabel(f"<b>{_t('wizard_prereq_page')}</b>"))
+        v1.addWidget(QLabel(f"<b>{_t('prereq_hw')}</b>"))
+        self._prereq_hw: list[QLabel] = []
+        for _ in range(2):  # GPU, AVX2
+            lbl = QLabel("")
+            v1.addWidget(lbl)
+            self._prereq_hw.append(lbl)
+        v1.addWidget(QLabel(f"<b>{_t('prereq_sw')}</b>"))
+        self._prereq_sw: list[QLabel] = []
+        for _ in range(4):  # driver, cuBLAS, glibc, uv
+            lbl = QLabel("")
+            v1.addWidget(lbl)
+            self._prereq_sw.append(lbl)
+        pr_btn = QPushButton(_t("wizard_prereq_recheck"))
+        pr_btn.clicked.connect(self._refresh_prereqs)
+        v1.addWidget(pr_btn)
+        v1.addStretch(1)
+        self._prereqs_ok = True
+        self.currentIdChanged.connect(self._update_next_btn)
+        self._refresh_prereqs()
+        self.setPage(1, p1)
+
+        # --- page 2 : install folder (download only)
         p1 = QWizardPage()
         v1 = QVBoxLayout(p1)
         v1.addWidget(QLabel(f"<b>{_t('wizard_install_page')}</b>"))
@@ -2247,9 +2272,9 @@ class BasaltInstallWizard(QWizard):
         dir_row.addWidget(self.dir_edit, 1)
         dir_row.addWidget(dir_btn)
         v1.addLayout(dir_row)
-        self.setPage(1, p1)
+        self.setPage(2, p1)
 
-        # --- page 2 : default config + tested port
+        # --- page 3 : default config + tested port
         p2 = QWizardPage()
         v2 = QVBoxLayout(p2)
         v2.addWidget(QLabel(f"<b>{_t('wizard_cfg_page')}</b>"))
@@ -2268,9 +2293,9 @@ class BasaltInstallWizard(QWizard):
         port_row.addWidget(self.port_btn)
         port_row.addStretch(1)
         v2.addLayout(port_row)
-        self.setPage(2, p2)
+        self.setPage(3, p2)
 
-        # --- page 3 : models (folder, present, HF)
+        # --- page 4 : models (folder, present, HF)
         p3 = QWizardPage()
         v3 = QVBoxLayout(p3)
         v3.addWidget(QLabel(f"<b>{_t('wizard_models_page')}</b>"))
@@ -2293,7 +2318,7 @@ class BasaltInstallWizard(QWizard):
         v3.addLayout(prow)
         self.mdir_edit.textChanged.connect(self._on_mdir_user_changed)
         self._refresh_present()
-        self.setPage(3, p3)
+        self.setPage(4, p3)
         # the models folder follows the install directory until
         # the user edits it manually
         self.dir_edit.textChanged.connect(self._sync_models_dir)
@@ -2329,6 +2354,84 @@ class BasaltInstallWizard(QWizard):
         self._mdir_touched = True
         self._refresh_present()
 
+    @staticmethod
+    def _check_prereqs() -> list[tuple[bool, str, str]]:
+        """Hardware / software prerequisites of basalt :
+        (ok, label key, detail)."""
+        res: list[tuple[bool, str, str]] = []
+        # NVIDIA GPU, driver and compute capability via nvidia-smi
+        gpu = drv = cap = ""
+        try:
+            out = subprocess.run(
+                ["nvidia-smi", "--query-gpu=name,driver_version,compute_cap",
+                 "--format=csv,noheader"],
+                capture_output=True, text=True, timeout=5).stdout
+            if out.strip():
+                gpu, drv, cap = [p.strip()
+                                 for p in out.splitlines()[0].split(",")]
+        except Exception:  # noqa: BLE001  (no nvidia-smi : check fails)
+            pass
+        res.append((bool(gpu) and cap.startswith("12."), "prereq_gpu", gpu))
+        drv_ok = False
+        try:
+            drv_ok = int(drv.split(".")[0]) >= 580
+        except ValueError:
+            pass
+        res.append((drv_ok, "prereq_driver", drv))
+        # cuBLAS loaded at runtime by basalt : CUDA 13 library in the ld cache ?
+        cublas = False
+        try:
+            cublas = "libcublas.so.13" in subprocess.run(
+                ["ldconfig", "-p"], capture_output=True,
+                text=True, timeout=5).stdout
+        except Exception:  # noqa: BLE001
+            pass
+        res.append((cublas, "prereq_cublas", ""))
+        # glibc of the prebuilt archives : 2.38+
+        import platform
+        lib, ver = platform.libc_ver()
+        glibc_ok = False
+        try:
+            glibc_ok = lib == "glibc" and tuple(
+                int(x) for x in ver.split(".")[:2]) >= (2, 38)
+        except ValueError:
+            pass
+        res.append((glibc_ok, "prereq_glibc", f"{lib} {ver}".strip()))
+        # AVX2 (x86-64 prebuilt archives)
+        try:
+            avx2 = "avx2" in open("/proc/cpuinfo", encoding="utf-8").read()
+        except OSError:
+            avx2 = False
+        res.append((avx2, "prereq_avx2", ""))
+        # uv : creates the Python environment of the installed archive
+        uv = bool(shutil.which("uv")) or os.path.exists(
+            os.path.expanduser("~/.local/bin/uv"))
+        res.append((uv, "prereq_uv", ""))
+        return res
+
+    def _update_next_btn(self):
+        """Grays out "Next" on the prerequisites page until every
+        check passes."""
+        self.button(QWizard.NextButton).setEnabled(
+            self.currentId() != 1 or self._prereqs_ok)
+
+    def _refresh_prereqs(self):
+        """Fills the hardware / software sections of the
+        prerequisites page with the current check result."""
+        res = {key: (ok, detail) for ok, key, detail in self._check_prereqs()}
+        self._prereqs_ok = all(ok for ok, _ in res.values())
+        self._update_next_btn()
+        for lbl, key in zip(self._prereq_hw, ("prereq_gpu", "prereq_avx2")):
+            ok, detail = res.get(key, (False, ""))
+            lbl.setText(("✅" if ok else "❌") + " " + _t(key)
+                        + (f"  ({detail})" if detail else ""))
+        for lbl, key in zip(self._prereq_sw,
+                            ("prereq_driver", "prereq_cublas",
+                             "prereq_glibc", "prereq_uv")):
+            ok, detail = res.get(key, (False, ""))
+            lbl.setText(("✅" if ok else "❌") + " " + _t(key)
+                        + (f"  ({detail})" if detail else ""))
+
     def _maybe_use_file(self):
         """Chosen config file already filled : offer to use its
         information (port, models folder) instead of asking again."""
@@ -2363,16 +2466,16 @@ class BasaltInstallWizard(QWizard):
         self.accept()
 
     def nextId(self):
-        """The "install folder" page only concerns the
-        download : skip it for an existing install. On the last
-        page we return -1 so QWizard shows "Finish" and disables
-        "Next" (otherwise Next goes to a nonexistent page 4 and does
-        nothing)."""
+        """Page order : choice -> prerequisites -> install folder
+        (download only) -> config -> models. On the last page we
+        return -1 so QWizard shows "Finish" and disables "Next"."""
         cur = self.currentId()
         if cur in (0, -1):  # -1 : not shown yet -> handle page 0
-            return 1 if self.dl_radio.isChecked() else 2
+            return 1
+        if cur == 1:  # prerequisites : install folder only for download
+            return 2 if self.dl_radio.isChecked() else 3
         nxt = cur + 1
-        return nxt if nxt <= 3 else -1
+        return nxt if nxt <= 4 else -1
 
     def _refresh_present(self):
         """Lists the .basalt present in the chosen models folder."""
