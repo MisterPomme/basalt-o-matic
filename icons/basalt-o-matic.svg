@@ -92,7 +92,7 @@
     <text x="128" y="215" text-anchor="middle" dominant-baseline="central"
           font-family="Cantarell, 'Noto Sans', sans-serif"
           font-size="17" font-weight="bold" fill="#eaf6ff" letter-spacing="0.5">
-      Plasm<tspan fill="#7bf1a8">AI</tspan>-O-Matic
+      <tspan fill="#7bf1a8">Basalt</tspan>-O-Matic
     </text>
   </g>
 </svg>

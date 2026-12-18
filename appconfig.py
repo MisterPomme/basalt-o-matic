@@ -78,12 +78,11 @@ class AppConfig:
                     "models_dir", "update_url"):
             if key in data:
                 setattr(cfg, key, data[key])
-        # migration : the old combined « autostart_services » option
-        # (app + basalt with the session) feeds the two new checkboxes
-        if "autostart_app" not in data and "autostart_basalt" not in data:
+        # migration : the old combined « autostart_services » option feeds
+        # only the basalt checkbox ; the app one stays unchecked by default
+        if "autostart_basalt" not in data:
             old = data.get("autostart_services")
             if isinstance(old, bool):
-                cfg.autostart_app = old
                 cfg.autostart_basalt = old
         return cfg
 
