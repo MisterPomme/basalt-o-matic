@@ -77,6 +77,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         # HF models
         "search_placeholder": "Rechercher un modèle basalt (ex. Qwen, DeepSeek, Gemma…)",
         "search": "🔍 Rechercher",
+        "search_limit": "Limite :",
+        "search_limit_tip": "Nombre maximal de résultats de recherche HF (10 à 500).",
         "basalt_only_note": "Seuls les dépôts optimisés pour basalt (tag/nom « Basalt ») sont affichés.",
         "col_repo": "Dépôt Hugging Face",
         "col_size": "Taille (.basalt)",
@@ -351,6 +353,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         # HF models
         "search_placeholder": "Search a basalt model (e.g. Qwen, DeepSeek, Gemma…)",
         "search": "🔍 Search",
+        "search_limit": "Limit:",
+        "search_limit_tip": "Maximum number of HF search results (10 to 500).",
         "basalt_only_note": "Only basalt-optimised repositories (name/tag « Basalt ») are shown.",
         "col_repo": "Hugging Face repository",
         "col_size": "Size (.basalt)",
@@ -626,6 +630,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         # HF models
         "search_placeholder": "Basalt-Modell suchen (z. B. Qwen, DeepSeek, Gemma…)",
         "search": "🔍 Suchen",
+        "search_limit": "Limit :",
+        "search_limit_tip": "Maximale Anzahl an Suchergebnissen auf HF (10 bis 500).",
         "basalt_only_note": "Nur für basalt optimierte Repositories (Name/Tag „Basalt“) werden angezeigt.",
         "col_repo": "Hugging-Face-Repository",
         "col_size": "Größe (.basalt)",
@@ -900,6 +906,8 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         # HF models
         "search_placeholder": "Buscar un modelo basalt (p. ej. Qwen, DeepSeek, Gemma…)",
         "search": "🔍 Buscar",
+        "search_limit": "Límite :",
+        "search_limit_tip": "Número máximo de resultados de búsqueda en HF (10 a 500).",
         "basalt_only_note": "Solo se muestran repositorios optimizados para basalt (nombre/etiqueta « Basalt »).",
         "col_repo": "Repositorio Hugging Face",
         "col_size": "Tamaño (.basalt)",

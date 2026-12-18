@@ -6,17 +6,17 @@ import requests
 HF_API = "https://huggingface.co/api/models"
 
 
-def search_basalt_models(query: str = "", limit: int = 30) -> list[dict]:
+def search_basalt_models(query: str = "", limit: int = 100) -> list[dict]:
     """Search model repos whose name or tag contains 'basalt'.
 
     Returns a list of dicts : id, author, downloads, likes, updated, private,
     storage_bytes (sum of the .basalt file sizes in the repo, if available).
     """
+    # no sort=downloads : it would cut recent repos (low downloads) out
+    # of the limit ; the API relevance ranking keeps them
     params = {
         "limit": limit,
         "full": "true",
-        "sort": "downloads",
-        "direction": "-1",
     }
     q = (query or "basalt").strip()
     if q:

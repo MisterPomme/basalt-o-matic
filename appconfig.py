@@ -48,6 +48,7 @@ class AppConfig:
     monitor_interval_s: float = 5.0    # service health
     stats_interval_s: float = 2.0      # Monitor tab
     autostart_download_check: bool = False
+    hf_search_limit: int = 100        # HF search result limit (Models tab)
     autostart_app: bool = False      # start Basalt-O-Matic with the session
     autostart_basalt: bool = False   # start basalt when the app starts
     update_url: str = "https://github.com/jesdga95/basalt"  # updates repository
@@ -75,7 +76,7 @@ class AppConfig:
         for key in ("close_behavior", "monitor_interval_s", "stats_interval_s",
                     "autostart_download_check", "autostart_app",
                     "autostart_basalt", "tray_enabled", "log_max_lines",
-                    "models_dir", "update_url"):
+                    "models_dir", "update_url", "hf_search_limit"):
             if key in data:
                 setattr(cfg, key, data[key])
         # migration : the old combined « autostart_services » option feeds

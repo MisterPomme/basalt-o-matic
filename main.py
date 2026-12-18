@@ -63,7 +63,7 @@ def _choose_dir(parent, caption: str, start: str) -> str:
 
 
 APP_NAME = "Basalt-O-Matic"
-APP_VERSION = "1.1.2"
+APP_VERSION = "1.1.3"
 
 COLOR_GREEN = "#2ecc71"
 COLOR_RED = "#e74c3c"
@@ -164,13 +164,15 @@ class HfSearchWorker(QThread):
     finished_ok = Signal(list)
     finished_err = Signal(str)
 
-    def __init__(self, query: str, parent=None):
+    def __init__(self, query: str, limit: int = 100, parent=None):
         super().__init__(parent)
         self.query = query
+        self.limit = limit
 
     def run(self):
         try:
-            results = huggingface.search_basalt_models(self.query)
+            results = huggingface.search_basalt_models(self.query,
+                                                       limit=self.limit)
             self.finished_ok.emit(results)
         except Exception as e:  # noqa: BLE001
             self.finished_err.emit(str(e))
@@ -1115,6 +1117,15 @@ class ModelsTab(QWidget):
         btn_search.clicked.connect(self.search)
         search_row.addWidget(self.search_edit, 1)
         search_row.addWidget(btn_search)
+        # search result limit (persisted in the app config)
+        search_row.addWidget(QLabel(_t("search_limit")))
+        self.limit_spin = QSpinBox()
+        self.limit_spin.setRange(10, 500)
+        self.limit_spin.setValue(int(app_cfg.hf_search_limit))
+        self.limit_spin.setToolTip(_t("search_limit_tip"))
+        self.limit_spin.valueChanged.connect(
+            lambda v: setattr(app_cfg, "hf_search_limit", v) or app_cfg.save())
+        search_row.addWidget(self.limit_spin)
         lay.addLayout(search_row)
 
         note = QLabel(_t("basalt_only_note"))
@@ -1431,7 +1442,7 @@ class ModelsTab(QWidget):
         query = self.search_edit.text().strip()
         self._set_status(_t("searching"), "")
         self.table.setRowCount(0)
-        self._worker = HfSearchWorker(query, self)
+        self._worker = HfSearchWorker(query, self.limit_spin.value(), self)
         self._worker.finished_ok.connect(self._on_results)
         self._worker.finished_err.connect(self._on_search_err)
         self._worker.start()
